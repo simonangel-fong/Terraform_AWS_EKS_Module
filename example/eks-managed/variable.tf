@@ -45,3 +45,23 @@ variable "vpc_subnet" {
     }
   }
 }
+
+# ##############################
+# AWS EKS
+# ##############################
+variable "eks_managed_node_groups" {
+  default = {
+    default-node = {
+      instance_types = ["t3.large"]
+      ami_type       = "AL2023_x86_64_STANDARD"
+
+      min_size     = 1
+      max_size     = 1
+      desired_size = 1
+
+      tags = {
+        Name = "eks-default-node"
+      }
+    }
+  }
+}

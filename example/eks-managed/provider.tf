@@ -23,8 +23,9 @@ provider "aws" {
   # default tags  
   default_tags {
     tags = {
-      Project   = var.project
-      ManagedBy = "terraform"
+      Project     = var.project
+      Environment = var.env
+      ManagedBy   = "terraform"
     }
   }
 }
